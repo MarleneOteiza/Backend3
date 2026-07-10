@@ -1,7 +1,8 @@
 import { logger } from "../utils/logger.js";
 import { requestCounter, requestDuration } from "../utils/metrics.js";
 
-function getLogLevel(statusCode) {
+// Funcion que sirve para determinar el nivel de log dependiendo del codigo de estado, si es 500 o mas es un error, si es 400 o mas es una advertencia, y si es menor a 400 es una informacion
+export function getLogLevel(statusCode) {
   if (statusCode >= 500) return 'error';
   if (statusCode >= 400) return 'warn';
   return 'info';
