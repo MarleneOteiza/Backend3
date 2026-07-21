@@ -11,6 +11,7 @@ import metricsRouter from './routes/metrics.router.js';
 import debugRouter from './routes/debug.router.js';
 import docsRouter from './routes/docs.router.js';
 import authRouter from './routes/auth.router.js';
+import adoptionRouter from './routes/adoption.router.js';
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use('/api/health', healthRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/metrics', metricsRouter);
+app.use('/api/adoptions', adoptionRouter);
 
 if(!env.isProd || env.enableDocs){
   app.use('/api/debug', debugRouter);

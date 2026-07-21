@@ -14,7 +14,7 @@ try {
 }
 
 app.listen(PORT, () => {
-  logger.info('Server is running');
+  logger.info({ msg: 'Server is running', port: PORT, environment: env.nodeEnv, store: env.storeName });
   console.log(`Server is running on port ${PORT}`);
   console.log(`Current environment: ${env.nodeEnv}`);
   console.log(`Active store: ${env.storeName}`);
